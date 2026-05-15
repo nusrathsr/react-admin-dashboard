@@ -1,46 +1,46 @@
 import { NavLink } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
 
 export default function Sidebar() {
+  const { darkMode, toggleTheme } = useTheme();
+
   return (
-    <div style={styles.sidebar}>
-      <h2 style={styles.logo}>Admin Panel</h2>
+    <div
+      style={{
+        width: "200px",
+        background: darkMode ? "#111827" : "#0f172a",
+        color: "white",
+        padding: "20px",
+        height: "100vh",
+      }}
+    >
+      <h2>Admin Panel</h2>
 
-      <NavLink to="/" style={styles.link}>
-        🏠 Dashboard
+      <button onClick={toggleTheme} style={{ marginBottom: "20px" }}>
+        {darkMode ? "Light Mode" : "Dark Mode"}
+      </button>
+
+      <NavLink to="/" style={linkStyle}>
+        Dashboard
       </NavLink>
 
-      <NavLink to="/users" style={styles.link}>
-        👤 Users
+      <NavLink to="/users" style={linkStyle}>
+        Users
       </NavLink>
 
-      <NavLink to="/settings" style={styles.link}>
-        ⚙️ Settings
+      <NavLink to="/settings" style={linkStyle}>
+        Settings
       </NavLink>
     </div>
   );
 }
 
-const styles = {
-  sidebar: {
-    width: "240px",
-    background: "#111827",
-    color: "white",
-    height: "100vh",
-    padding: "20px",
-    display: "flex",
-    flexDirection: "column",
-    gap: "10px"
-  },
-
-  logo: {
-    marginBottom: "30px"
-  },
-
-  link: {
-    color: "white",
-    textDecoration: "none",
-    padding: "12px",
-    borderRadius: "8px",
-    background: "#1f2937"
-  }
-};
+const linkStyle = ({ isActive }) => ({
+  display: "block",
+  padding: "10px",
+  marginTop: "10px",
+  textDecoration: "none",
+  color: "white",
+  background: isActive ? "#3b82f6" : "#1e293b",
+  borderRadius: "6px",
+});
