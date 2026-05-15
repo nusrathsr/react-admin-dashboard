@@ -22,7 +22,10 @@ A modern admin dashboard built using React with API integration, routing, and dy
 ---
 
 ## 📸 Preview
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/5496b5ba-47af-41db-8d56-9914479d608c" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/f8250595-3678-4537-9c2a-b4e257b1baf0" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/185530ea-8f36-448f-80cd-88502ad6c76f" />
+
+
 
 
 ---
